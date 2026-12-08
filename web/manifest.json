@@ -1,13 +1,12 @@
 {
-    "name": "news_online",
-    "short_name": "news_online",
+    "name": "News Online",
+    "short_name": "News",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
-    "prefer_related_applications": false,
+    "background_color": "#FFF8F6",
+    "theme_color": "#B33B15",
+    "description": "Top stories, topics and search from free news feeds, with bookmarks and a clean reader.",
+        "prefer_related_applications": false,
     "icons": [
         {
             "src": "icons/Icon-192.png",
