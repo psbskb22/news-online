@@ -61,6 +61,20 @@ lib/
     state/     feeds, search, saved stories, settings
     platform/  share and open links (Android, desktop, web)
     ui/        screens and widgets
+tool/
+  generate_icons.dart  draws every platform's app icon
+```
+
+## App icon
+
+The icon, a front page with a folded corner on the brand's red-orange, is
+drawn in code (`lib/app/ui/widgets/logo.dart`), and the app's header uses
+the same drawing. After changing it, redraw the icons for Android
+(including the adaptive and themed icons), the web, iOS, macOS and
+Windows:
+
+```
+flutter test tool/generate_icons.dart
 ```
 
 ## Running

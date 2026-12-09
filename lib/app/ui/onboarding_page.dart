@@ -4,8 +4,8 @@ import 'package:just_di/just_di.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:news_online/app/news/topic.dart';
 import 'package:news_online/app/state/settings.dart';
-import 'package:news_online/app/theme.dart';
 import 'package:news_online/app/ui/settings_page.dart';
+import 'package:news_online/app/ui/widgets/logo.dart';
 
 /// The first screen: pick the topics for "For you".
 class OnboardingPage extends StatefulWidget {
@@ -48,19 +48,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      color: brandColor,
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    child: const Icon(
-                      Icons.newspaper,
-                      size: 38,
-                      color: Colors.white,
-                    ),
-                  ),
+                  const NewsOnlineLogo(size: 64),
                   const SizedBox(height: 24),
                   Semantics(
                     header: true,

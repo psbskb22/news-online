@@ -6,6 +6,7 @@ import 'package:news_online/app/platform/link_actions.dart';
 import 'package:news_online/app/state/library.dart';
 import 'package:news_online/app/state/settings.dart';
 import 'package:news_online/app/ui/reader_page.dart';
+import 'package:news_online/app/ui/widgets/logo.dart';
 
 import 'support/fakes.dart';
 import 'support/harness.dart';
@@ -26,6 +27,7 @@ void main() {
   testWidgets('first run: the picked topics make up For you', (tester) async {
     await startApp(tester, network: network, onboarded: false);
     expect(find.text('Welcome to News Online'), findsOneWidget);
+    expect(find.byType(NewsOnlineLogo), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FilterChip, 'Sports'));
     await tester.tap(find.widgetWithText(FilterChip, 'World'));
@@ -51,6 +53,8 @@ void main() {
     await startApp(tester, network: network);
     expect(find.text('Latest'), findsOneWidget);
     expect(find.text('Alpha News Top stories story 1'), findsOneWidget);
+    // The app's logo heads the home screen.
+    expect(find.byType(NewsOnlineLogo), findsOneWidget);
 
     final world = find.widgetWithText(ChoiceChip, 'World');
     await tester.ensureVisible(world);

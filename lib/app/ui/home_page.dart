@@ -8,6 +8,7 @@ import 'package:news_online/app/state/feed_store.dart';
 import 'package:news_online/app/state/settings.dart';
 import 'package:news_online/app/ui/section_feed.dart';
 import 'package:news_online/app/ui/topic_icons.dart';
+import 'package:news_online/app/ui/widgets/logo.dart';
 
 /// The home screen: a row of sections ("For you" and every topic) and the
 /// stories of the one picked.
@@ -52,25 +53,16 @@ class _Masthead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Semantics(
       header: true,
       label: 'News Online',
       excludeSemantics: true,
-      child: Row(
+      child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(
-              color: scheme.primary,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(Icons.newspaper, size: 20, color: scheme.onPrimary),
-          ),
-          const SizedBox(width: 10),
-          const Text('News Online'),
+          NewsOnlineLogo(size: 30),
+          SizedBox(width: 10),
+          Text('News Online'),
         ],
       ),
     );
