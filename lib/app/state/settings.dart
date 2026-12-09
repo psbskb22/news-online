@@ -25,8 +25,8 @@ final class AppSettings {
 
   final JustKeyValueStorage _storage;
 
-  /// Light, dark, or as the device is set.
-  final themeMode = Signal<ThemeMode>(ThemeMode.system);
+  /// Light, dark, or as the device is set; dark (true black) at first.
+  final themeMode = Signal<ThemeMode>(ThemeMode.dark);
 
   /// The topics in "For you", in the order they were picked.
   final followedTopics = Signal<List<Topic>>(defaultTopics);
@@ -45,7 +45,7 @@ final class AppSettings {
       final values = await _storage.readAll();
       themeMode.value = ThemeMode.values.firstWhere(
         (mode) => mode.name == values[themeKey],
-        orElse: () => ThemeMode.system,
+        orElse: () => ThemeMode.dark,
       );
       if (values[topicsKey] case final text?) {
         final topics = [

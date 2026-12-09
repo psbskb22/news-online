@@ -210,15 +210,25 @@ void main() {
     expect(find.text('Link copied'), findsOneWidget);
   });
 
-  testWidgets('settings: dark theme and hiding a source', (tester) async {
+  testWidgets('settings: dark on black by default, light on request', (
+    tester,
+  ) async {
+    await startApp(tester, network: network);
+    ThemeMode mode() =>
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
+    expect(mode(), ThemeMode.dark);
+    final home = tester.element(find.text('Latest'));
+    expect(Theme.of(home).scaffoldBackgroundColor, const Color(0xFF000000));
+
+    await goTo(tester, 'Settings');
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
+    expect(mode(), ThemeMode.light);
+  });
+
+  testWidgets('settings: hiding a source', (tester) async {
     await startApp(tester, network: network);
     await goTo(tester, 'Settings');
-    await tester.tap(find.text('Dark'));
-    await tester.pumpAndSettle();
-    expect(
-      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
-      ThemeMode.dark,
-    );
 
     await tester.tap(find.widgetWithText(SwitchListTile, 'Alpha News'));
     await tester.pumpAndSettle();
@@ -261,6 +271,10 @@ void main() {
     await startApp(tester, network: network);
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    // The light theme reads as clearly as the black one.
+    await JustDi.get<AppSettings>().setThemeMode(ThemeMode.light);
+    await tester.pumpAndSettle();
     await expectLater(tester, meetsGuideline(textContrastGuideline));
     // Each story reads as one item: headline, source and time.
     expect(

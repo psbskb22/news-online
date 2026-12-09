@@ -3,8 +3,8 @@
     "short_name": "News",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFF8F6",
-    "theme_color": "#B33B15",
+    "background_color": "#000000",
+    "theme_color": "#000000",
     "description": "Top stories, topics and search from free news feeds, with bookmarks and a clean reader.",
         "prefer_related_applications": false,
     "icons": [

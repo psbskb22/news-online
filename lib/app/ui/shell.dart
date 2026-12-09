@@ -55,17 +55,30 @@ class _ShellState extends State<Shell> {
         active: false,
         child: Scaffold(
           body: pages,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _index,
-            onDestinationSelected: _select,
-            destinations: [
-              for (final destination in _destinations)
-                NavigationDestination(
-                  icon: _icon(destination, selected: false),
-                  selectedIcon: _icon(destination, selected: true),
-                  label: destination.label,
-                ),
-            ],
+          // A hairline keeps the bar apart from the page on black.
+          bottomNavigationBar: DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(
+                top: Theme.of(context).brightness == Brightness.dark
+                    ? BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                        width: 0.5,
+                      )
+                    : BorderSide.none,
+              ),
+            ),
+            child: NavigationBar(
+              selectedIndex: _index,
+              onDestinationSelected: _select,
+              destinations: [
+                for (final destination in _destinations)
+                  NavigationDestination(
+                    icon: _icon(destination, selected: false),
+                    selectedIcon: _icon(destination, selected: true),
+                    label: destination.label,
+                  ),
+              ],
+            ),
           ),
         ),
       );

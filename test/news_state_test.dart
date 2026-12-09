@@ -286,7 +286,8 @@ void main() {
 
   test('AppSettings keeps choices between runs', () async {
     final settings = AppSettings(storage: storage);
-    await settings.setThemeMode(ThemeMode.dark);
+    expect(settings.themeMode.value, ThemeMode.dark);
+    await settings.setThemeMode(ThemeMode.light);
     await settings.setFollowedTopics([Topic.science, Topic.health]);
     await settings.setSourceShown('beta', shown: false);
     await settings.setReaderScale(5);
@@ -296,7 +297,7 @@ void main() {
 
     final again = AppSettings(storage: storage);
     await again.load();
-    expect(again.themeMode.value, ThemeMode.dark);
+    expect(again.themeMode.value, ThemeMode.light);
     expect(again.followedTopics.value, [Topic.science, Topic.health]);
     expect(again.hiddenSources.value, {'beta'});
     expect(again.readerScale.value, maxReaderScale);

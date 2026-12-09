@@ -24,7 +24,8 @@ and no account.
   copied link where neither exists.
 - **Layouts**: a bottom bar on phones, a side rail on tablets, and the
   story beside the list on wide screens.
-- **Settings**: light, dark or system theme, reader text size, topics, and
+- **Settings**: a true-black dark theme (the default), light, or as the
+  device is set; reader text size, topics, and
   which publishers to show.
 - Material 3 design, predictive back on Android, and text, contrast and
   tap-target sizes checked against the accessibility guidelines in tests.
